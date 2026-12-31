@@ -1,7 +1,7 @@
 # Segurança
 
 Reporte vulnerabilidade pelo canal privado do GitHub:
-https://github.com/ManoelVictorD/estrada-do-reveillon/security/adjanelaies/new
+https://github.com/ManoelVictorD/estrada-do-reveillon/security/advisories/new
 
 Não abra issue pública com detalhe explorável antes da correção. O
 retorno inicial acontece em até 7 dias. Este é um jogo estático, sem
