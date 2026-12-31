@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      name="description"
+      content="Jogo de decisão da saída do Réveillon: pico em 30/12 das 9h às 12h, restrição de caminhão em pista simples e fiscalização de velocidade, ultrapassagem e álcool. Fonte PRF, dezembro/2026."
+    />
+    <meta name="theme-color" content="#0d3520" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Estrada do Réveillon: sair, esperar ou replanejar" />
+    <meta property="og:description" content="Cenas da saída do Réveillon: pode sair, espere e descanse ou replaneje a viagem. Treino em linguagem simples." />
+    <meta property="og:url" content="https://manoelvictord.github.io/estrada-do-reveillon/" />
+        <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Estrada do Réveillon",
+        "url": "https://manoelvictord.github.io/estrada-do-reveillon/",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "Web",
+        "inLanguage": "pt-BR",
+        "description": "Jogo de decisão da saída do Réveillon: confira horário, janela da estrada e condutor antes de sair.",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "BRL" }
+      }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <title>Estrada do Réveillon: sair, esperar ou replanejar a viagem</title>
+  </head>
+  <body>
+    <a class="pular" href="#conteudo">Pular para o jogo</a>
+    <div id="app" data-estado="carregando" aria-busy="true">
+      <p class="carregando-texto" role="status">
+        Carregando a estrada de treino...
+      </p>
+    </div>
+    <noscript>
+      <p>
+        Este jogo precisa de JavaScript para jogar as cenas. Sem ele, o
+        resumo é: pico de saída em 30/12 das 9h às 12h, restrição de
+        caminhão em pista simples em 31/12 das 16h às 22h, 01/01 das 6h
+        às 12h e 03/01 das 16h às 22h, com fiscalização de velocidade,
+        ultrapassagem e álcool (PRF, dezembro/2026). Confira horário,
+        janela da estrada e condutor antes de sair.
+      </p>
+    </noscript>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

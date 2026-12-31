@@ -1,0 +1,146 @@
+/* Estrada do Réveillon: saída do Réveillon vista do acostamento.
+   Placa lateral, pórtico como objeto central, roteiro de viagem,
+   cupons de turno, teclas físicas e diario-bordo. Sem caixa de herói,
+   sem abas e sem grade de cartões de veredito. */
+
+@font-face {
+  font-family: "Archivo Variable";
+  src: url("../../node_modules/@fontsource-variable/archivo/files/archivo-latin-wght-normal.woff2") format("woff2-variations");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono Variable";
+  src: url("../../node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2") format("woff2-variations");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Tokens versionados (baseline A92): asfalto claro de fim de tarde, placa verde de rodovia, faixa amarela central e as três cores de estado da decisão. Nenhuma cor da
+   paleta Armadaine. */
+:root {
+  --asfalto-claro: #e8e6df;
+  --painel-claro: #f7f5ee;
+  --asfalto-sombra: #cfccc2;
+  --tinta: #1c1f22;
+  --tinta-suave: #4a5058;
+  --placa-verde: #14532d;
+  --placa-escura: #0d3520;
+  --placa-clara: #1d6b3c;
+  --replanejar: #b3261e;
+  --replanejar-escuro: #7e1a14;
+  --esperar: #8a5a00;
+  --sair: #14663c;
+  --sair-escuro: #0c4a2b;
+  --linha: #dcc79c;
+  --foco: #b23c0a;
+  --faixa-amarela: #e8a812;
+  --faixa-clara: #f6c453;
+  --janela-fundo: #16241a;
+  --janela-texto: #b7f0b1;
+  --janela-apagado: #7fae84;
+  --portico-corpo: #23272b;
+  --portico-borda: #101315;
+  --placa-papel: #e3e0d4;
+  --sombra-pista: rgb(20 40 30 / 0.28);
+  --sombra-roteiro: rgb(20 40 30 / 0.18);
+  --fonte-titulo: "Archivo Variable", "Archivo", sans-serif;
+  --fonte-texto: "Archivo Variable", "Archivo", sans-serif;
+  --fonte-roteiro: "JetBrains Mono Variable", "JetBrains Mono", monospace;
+  --peso-normal: 400;
+  --peso-medio: 600;
+  --peso-forte: 800;
+  --peso-maximo: 900;
+  --texto-base: clamp(1rem, 0.95rem + 0.3vw, 1.125rem);
+  --texto-miudo: 0.85rem;
+  --texto-menor: 0.92rem;
+  --texto-maior: 1.12rem;
+  --titulo-marca: clamp(1.9rem, 3vw, 2.55rem);
+  --titulo-roteiro: clamp(1.55rem, 3.2vw, 2.3rem);
+  --titulo-diario: clamp(1.7rem, 3.6vw, 2.5rem);
+  --titulo-trechos: clamp(1.4rem, 2.6vw, 1.9rem);
+  --janela-valor: clamp(1.25rem, 3.4vw, 1.8rem);
+  --fim-numero: clamp(1.8rem, 5vw, 2.8rem);
+  --linha-texto: 1.55;
+  --linha-titulo: 1.05;
+  --espaco-0: 0.25rem;
+  --espaco-1: 0.5rem;
+  --espaco-2: 1rem;
+  --espaco-3: 1.5rem;
+  --espaco-4: 2.5rem;
+  --espaco-5: 4rem;
+  --raio-roteiro: 0.25rem;
+  --raio-rota: 0.625rem;
+  --raio-portico: 1.75rem;
+  --raio-placa: 0.875rem;
+  --alvo: 44px;
+  --alvo-campo: 48px;
+  --alvo-placa: 72px;
+  --placa-lateral-largura: 20rem;
+  --pista-portico: 34rem;
+  --roteiro-fim-largura: 46rem;
+  --icone-largura: 3rem;
+  --led-tamanho: 0.75rem;
+  --altura-tela: 100dvh;
+  --altura-palco: 24rem;
+  --largura-busca: 16rem;
+  --progresso-largura: 10rem;
+  --progresso-altura: 1rem;
+  --marca-caixa: 1.5rem;
+  --fora-da-tela: -9999px;
+  --letra-aberta: 0.12em;
+  --letra-carimbo: 0.08em;
+  --letra-codigo: 0.18em;
+  --pista-largura: 76rem;
+  --diario-largura: 62rem;
+  --raio-pilula: 999px;
+  --borda-marca: 4px;
+  --borda-aviso: 8px;
+  --borda-fina: 2px;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--asfalto-claro);
+  color: var(--tinta);
+  font-family: var(--fonte-texto);
+  font-size: var(--texto-base);
+  line-height: var(--linha-texto);
+}
+
+.pular {
+  position: absolute;
+  left: var(--fora-da-tela);
+  top: 0;
+  background: var(--placa-verde);
+  color: var(--painel-claro);
+  padding: var(--espaco-1) var(--espaco-2);
+  z-index: 10;
+}
+
+.pular:focus {
+  left: var(--espaco-1);
+  top: var(--espaco-1);
+}
+
+:focus-visible {
+  outline: 3px solid var(--foco);
+  outline-offset: 2px;
+}
+
+.carregando-texto {
+  text-align: center;
+  padding: var(--espaco-4) var(--espaco-2);
+  font-family: var(--fonte-roteiro);
+  font-weight: var(--peso-forte);
+  letter-spacing: var(--letra-aberta);
+  text-transform: uppercase;
+}
+

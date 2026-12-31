@@ -1,0 +1,135 @@
+/* Casca: placa-lateral fixo à esquerda e pista à direita. */
+#app {
+  display: grid;
+  grid-template-columns: var(--placa-lateral-largura) minmax(0, 1fr);
+  min-height: var(--altura-tela);
+}
+
+.placa-lateral {
+  position: sticky;
+  top: 0;
+  height: var(--altura-tela);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-3);
+  padding: var(--espaco-4) var(--espaco-3);
+  background:
+    repeating-linear-gradient(to bottom, transparent 0, transparent 2.75rem, var(--placa-verde) 2.75rem, var(--placa-verde) calc(2.75rem + 1px)),
+    linear-gradient(165deg, var(--placa-verde), var(--placa-escura) 70%);
+  color: var(--painel-claro);
+  box-shadow: 0.5rem 0 1.5rem var(--sombra-pista);
+  z-index: 2;
+}
+
+.marca {
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-2);
+}
+
+.marca-icone {
+  width: var(--icone-largura);
+  flex: none;
+  fill: var(--faixa-amarela);
+}
+
+.marca-icone-pista { fill: var(--portico-corpo); }
+.marca-icone-placa { fill: var(--painel-claro); }
+.marca-icone-janela { fill: var(--placa-verde); }
+.marca-icone-faixa { fill: var(--faixa-amarela); }
+
+.marca-trecho {
+  margin: 0;
+  font-family: var(--fonte-roteiro);
+  font-size: var(--texto-miudo);
+  font-weight: var(--peso-forte);
+  letter-spacing: var(--letra-aberta);
+  text-transform: uppercase;
+  color: var(--faixa-clara);
+}
+
+.marca-nome {
+  margin: 0;
+  font-family: var(--fonte-titulo);
+  font-size: var(--titulo-marca);
+  font-weight: var(--peso-maximo);
+  line-height: var(--linha-titulo);
+  text-wrap: balance;
+}
+
+.marca-chamada {
+  margin: 0;
+  color: var(--asfalto-claro);
+}
+
+.carimbo-sem-senha {
+  align-self: flex-start;
+  margin: 0;
+  border: 3px solid var(--faixa-amarela);
+  border-radius: var(--raio-roteiro);
+  padding: var(--espaco-0) var(--espaco-2);
+  font-family: var(--fonte-titulo);
+  font-weight: var(--peso-maximo);
+  letter-spacing: var(--letra-carimbo);
+  text-transform: uppercase;
+  color: var(--faixa-clara);
+  transform: rotate(-3deg);
+}
+
+.menu-trechos {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-1);
+  margin-top: var(--espaco-2);
+}
+
+.menu-trecho {
+  display: flex;
+  align-items: baseline;
+  gap: var(--espaco-2);
+  min-height: var(--alvo);
+  padding: var(--espaco-1) var(--espaco-2);
+  border: 0;
+  border-left: var(--borda-marca) solid transparent;
+  background: transparent;
+  color: var(--asfalto-claro);
+  font-family: var(--fonte-titulo);
+  font-size: var(--texto-maior);
+  font-weight: var(--peso-forte);
+  text-align: left;
+  cursor: pointer;
+}
+
+.menu-trecho:hover {
+  background: var(--placa-verde);
+  color: var(--painel-claro);
+}
+
+.menu-numero {
+  font-family: var(--fonte-roteiro);
+  font-size: var(--texto-miudo);
+  color: var(--faixa-clara);
+}
+
+.menu-trecho-ativo {
+  border-left-color: var(--faixa-amarela);
+  background: var(--placa-escura);
+  color: var(--painel-claro);
+}
+
+.placa-fonte {
+  margin: auto 0 0;
+  padding-top: var(--espaco-3);
+  border-top: 1px dashed var(--placa-clara);
+  font-size: var(--texto-menor);
+  color: var(--asfalto-claro);
+}
+
+.placa-rodape {
+  font-size: var(--texto-menor);
+  color: var(--asfalto-claro);
+}
+
+.placa-rodape p { margin: 0; }
+

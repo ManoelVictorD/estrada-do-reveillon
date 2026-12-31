@@ -1,0 +1,25 @@
+{
+  "projeto": "estrada-do-reveillon",
+  "tipo": "jogo de decisão de viagem",
+  "arquetipo": "acostamento de rodovia: placa lateral verde com menu de trechos, pórtico de sinalização, roteiro de viagem e cartões de rota",
+  "layout": "placa lateral verde fixa à esquerda com marca, carimbo e menu 01 02 03; pista à direita com roteiro sobre o pórtico e cartões de rota empilhados; na cena, placar em janela, conferências e três placas de decisão em linha; cenas e histórico em diário de bordo",
+  "paleta": [
+    "#e8e6df",
+    "#0d3520",
+    "#e8a812",
+    "#14663c",
+    "#b3261e"
+  ],
+  "tipografia": [
+    "Archivo Variable",
+    "JetBrains Mono Variable"
+  ],
+  "movimento": "cartão de rota desliza ao passar o mouse, placa de decisão afunda ao apertar, aviso de retorno surge com freio; movimento reduzido respeitado",
+  "objetoAssinatura": "pórtico de rodovia com placa verde, faixa amarela central e roteiro de viagem",
+  "antiReferencias": [
+    "molde caixa de herói com abas e cartões de veredito",
+    "maquininha de cartão e recibo térmico",
+    "dashboard de cards",
+    "paleta Armadaine"
+  ]
+}

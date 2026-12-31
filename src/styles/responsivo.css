@@ -1,0 +1,75 @@
+@media (max-width: 1080px) {
+  .pista { grid-template-columns: 1fr; }
+  .pista-portico {
+    max-width: var(--pista-portico);
+    margin: 0 auto;
+    width: 100%;
+  }
+  .trechos,
+  .pista-lado { padding-top: 0; }
+}
+
+@media (max-width: 820px) {
+  #app { grid-template-columns: 1fr; }
+  .placa-lateral {
+    position: static;
+    height: auto;
+    gap: var(--espaco-2);
+    padding: var(--espaco-3);
+  }
+  .menu-trechos {
+    flex-direction: row;
+    flex-wrap: wrap;
+    margin-top: 0;
+  }
+  .menu-trecho {
+    border-left: 0;
+    border-bottom: var(--borda-marca) solid transparent;
+  }
+  .menu-trecho-ativo { border-bottom-color: var(--faixa-amarela); }
+  .placa-fonte { margin-top: 0; }
+  .palco { padding: var(--espaco-3) var(--espaco-2) var(--espaco-4); }
+  .placas-decisao { grid-template-columns: 1fr; }
+  .diario-bordo { padding: var(--espaco-3) var(--espaco-2); }
+  .linha-cena {
+    flex-direction: column;
+    gap: var(--espaco-1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .cartao-rota, .placa-decisao, .aviso { transition: none; animation: none; }
+  .cartao-rota:hover, .placa-decisao:hover:not(:disabled) { transform: none; }
+}
+
+/* Cores forçadas (ESP-16, resolução 23/12/2026): neste modo a cor
+   autoral some, então estado, foco e destaque de estrada-do-reveillon usam cores
+   do sistema, borda e peso de fonte, nunca só cor ou sombra. O
+   ajuste de cor forçada nunca é desligado: a paleta escolhida pela
+   pessoa nunca é anulada. */
+@media (forced-colors: active) {
+  body { background: Canvas; color: CanvasText; }
+  a { color: LinkText; text-decoration: underline; }
+  button, [role="button"] { background: ButtonFace; color: ButtonText;
+    border: 1px solid ButtonText; box-shadow: none; }
+  button:disabled, [aria-disabled="true"] { color: GrayText;
+    border-color: GrayText; }
+  input, select, textarea { background: Field; color: FieldText;
+    border: 1px solid ButtonText; }
+  input[type="checkbox"], input[type="radio"] { accent-color: Highlight; }
+  :focus-visible { outline: 3px solid Highlight; outline-offset: 2px; }
+  .skip-link { background: Canvas; color: LinkText;
+    border: 2px solid Highlight; }
+  [aria-current], [aria-selected="true"], [aria-pressed="true"] {
+    outline: 2px solid Highlight; outline-offset: 1px; }
+  .diario-vazio, .carregando-texto { background: Canvas; color: CanvasText;
+    border: 1px solid CanvasText; box-shadow: none; }
+  .diario-erro, .menu-trecho-ativo, .botao-pausa { border: 2px solid Highlight; font-weight: bold; }
+  canvas, svg, img { forced-color-adjust: auto; }
+  canvas, svg { border: 1px solid CanvasText; color: CanvasText; }
+  table, th, td, hr, fieldset, dialog, details, progress {
+    border-color: CanvasText; }
+  mark { background: Highlight; color: HighlightText; }
+  ::selection { background: Highlight; color: HighlightText; }
+}

@@ -1,0 +1,184 @@
+/* Aviso de retorno ou pausa, placa abaixo da pista. */
+.aviso {
+  max-width: var(--pista-largura);
+  margin: var(--espaco-4) auto 0;
+  padding: var(--espaco-3);
+  background: var(--painel-claro);
+  border-left: var(--borda-aviso) solid var(--placa-verde);
+  box-shadow: 0 0.75rem 1.5rem var(--sombra-roteiro);
+  display: grid;
+  gap: var(--espaco-2);
+  justify-items: start;
+  animation: imprimir 240ms ease;
+}
+
+.aviso h2 {
+  margin: 0;
+  font-family: var(--fonte-titulo);
+  color: var(--placa-escura);
+}
+
+.aviso p { margin: 0; }
+.aviso-certo { border-left-color: var(--sair); }
+.aviso-errado { border-left-color: var(--replanejar); }
+.aviso-pausa { border-left-color: var(--faixa-amarela); }
+
+@keyframes imprimir {
+  from { transform: translateY(-0.5rem); opacity: 0.4; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+/* Diário de bordo final e revisão. */
+.roteiro-fim {
+  max-width: var(--roteiro-fim-largura);
+  margin: 0 auto;
+  display: grid;
+  gap: var(--espaco-2);
+}
+
+.fim-placar {
+  margin: 0;
+  font-family: var(--fonte-titulo);
+  font-size: var(--fim-numero);
+  font-weight: var(--peso-maximo);
+  color: var(--placa-escura);
+}
+
+.fim-patente {
+  margin: 0;
+  font-family: var(--fonte-roteiro);
+  font-weight: var(--peso-forte);
+  color: var(--placa-verde);
+}
+
+.fim-decisoes,
+.diario-historico {
+  margin: 0;
+  padding-left: var(--espaco-3);
+}
+
+.revisao {
+  display: grid;
+  gap: var(--espaco-1);
+}
+
+.revisao-item {
+  padding: var(--espaco-1) var(--espaco-2);
+  border-left: var(--borda-marca) solid var(--sair);
+  background: var(--asfalto-claro);
+}
+
+.revisao-item.troca { border-left-color: var(--replanejar); }
+.revisao-item h4 { margin: 0 0 var(--espaco-0); font-family: var(--fonte-titulo); }
+.revisao-item p { margin: 0; }
+
+/* Diário de bordo: cenas e histórico em linhas, com carimbo da decisão. */
+.diario-bordo {
+  max-width: var(--diario-largura);
+  margin: 0 auto;
+  padding: var(--espaco-4);
+  background: var(--painel-claro);
+  border-radius: var(--raio-roteiro);
+  box-shadow: 0 1rem 2rem var(--sombra-roteiro);
+}
+
+.diario-titulo {
+  margin: 0 0 var(--espaco-2);
+  font-family: var(--fonte-titulo);
+  font-size: var(--titulo-diario);
+  font-weight: var(--peso-maximo);
+  color: var(--placa-escura);
+}
+
+.diario-ferramentas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espaco-2);
+  margin: var(--espaco-3) 0;
+}
+
+.diario-busca,
+.diario-filtro {
+  min-height: var(--alvo-campo);
+  padding: var(--espaco-1) var(--espaco-2);
+  border: 2px solid var(--placa-verde);
+  border-radius: var(--raio-rota);
+  background: var(--painel-claro);
+  color: var(--tinta);
+  font: inherit;
+}
+
+.diario-busca { flex: 1 1 var(--largura-busca); }
+
+.diario-linhas { display: grid; }
+
+.linha-cena {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--espaco-3);
+  padding: var(--espaco-3) 0;
+  border-top: 1px dashed var(--linha);
+}
+
+.linha-local {
+  margin: 0;
+  font-family: var(--fonte-roteiro);
+  font-size: var(--texto-miudo);
+  font-weight: var(--peso-forte);
+  letter-spacing: var(--letra-aberta);
+  text-transform: uppercase;
+  color: var(--tinta-suave);
+}
+
+.linha-texto h3 {
+  margin: var(--espaco-0) 0 var(--espaco-1);
+  font-family: var(--fonte-titulo);
+  color: var(--placa-escura);
+}
+
+.linha-texto p { margin: 0 0 var(--espaco-1); }
+
+.carimbo-decisao {
+  flex: none;
+  margin: var(--espaco-1) 0 0;
+  padding: var(--espaco-0) var(--espaco-2);
+  border: 3px solid currentColor;
+  border-radius: var(--raio-roteiro);
+  font-family: var(--fonte-titulo);
+  font-size: var(--texto-menor);
+  font-weight: var(--peso-maximo);
+  letter-spacing: var(--letra-carimbo);
+  text-transform: uppercase;
+  transform: rotate(3deg);
+}
+
+.carimbo-sair { color: var(--sair); }
+.carimbo-esperar { color: var(--esperar); }
+.carimbo-replanejar { color: var(--replanejar); }
+
+.diario-vazio,
+.diario-erro {
+  display: grid;
+  gap: var(--espaco-2);
+  justify-items: center;
+  margin: var(--espaco-3) 0;
+  padding: var(--espaco-4) var(--espaco-3);
+  border: 2px dashed var(--linha);
+  text-align: center;
+}
+
+.diario-erro {
+  border-color: var(--replanejar);
+  color: var(--replanejar);
+}
+
+.diario-vazio p,
+.diario-erro p { margin: 0; }
+
+.diario-historico li {
+  padding: var(--espaco-1) 0;
+  border-bottom: 1px dashed var(--linha);
+  font-family: var(--fonte-roteiro);
+}
+

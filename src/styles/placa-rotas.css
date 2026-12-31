@@ -1,0 +1,152 @@
+/* Pórtico: placa verde, faixa amarela e marcos da pista. */
+.portico {
+  width: 92%;
+  margin-top: var(--espaco-2);
+  padding: var(--espaco-3);
+  background: linear-gradient(165deg, var(--placa-clara), var(--placa-verde) 55%, var(--placa-escura));
+  border: 3px solid var(--painel-claro);
+  border-radius: var(--raio-portico);
+  box-shadow: 0 1.5rem 2.5rem var(--sombra-pista), inset 0 2px 0 var(--placa-clara);
+  display: grid;
+  gap: var(--espaco-2);
+}
+
+.portico-placa {
+  background: transparent;
+  border: 2px solid var(--painel-claro);
+  border-radius: var(--raio-rota);
+  padding: var(--espaco-2);
+  display: grid;
+  gap: var(--espaco-1);
+}
+
+.portico-linha {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--espaco-1);
+  margin: 0;
+}
+
+.portico-rotulo {
+  font-family: var(--fonte-roteiro);
+  font-size: var(--texto-miudo);
+  letter-spacing: var(--letra-aberta);
+  text-transform: uppercase;
+  color: var(--faixa-clara);
+}
+
+.portico-valor {
+  font-family: var(--fonte-roteiro);
+  font-size: var(--janela-valor);
+  font-weight: var(--peso-forte);
+  color: var(--painel-claro);
+  overflow-wrap: anywhere;
+}
+
+.portico-faixas {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: var(--espaco-1);
+}
+
+.portico-faixa {
+  height: var(--espaco-1);
+  background: var(--faixa-amarela);
+  border-radius: var(--raio-pilula);
+}
+
+.portico-base {
+  display: flex;
+  gap: var(--espaco-2);
+  justify-content: center;
+  padding-top: var(--espaco-1);
+}
+
+.portico-sinal {
+  width: var(--led-tamanho);
+  height: var(--led-tamanho);
+  border-radius: 50%;
+}
+
+.portico-sinal-sair { background: var(--janela-texto); }
+.portico-sinal-esperar { background: var(--faixa-amarela); }
+.portico-sinal-replanejar { background: var(--replanejar); }
+
+/* Cartões de rota. */
+.trechos {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-2);
+  padding-top: var(--espaco-3);
+}
+
+.trechos-titulo {
+  margin: 0;
+  font-family: var(--fonte-titulo);
+  font-size: var(--titulo-trechos);
+  font-weight: var(--peso-maximo);
+  color: var(--placa-escura);
+}
+
+.trechos-texto {
+  margin: 0 0 var(--espaco-1);
+  color: var(--tinta-suave);
+}
+
+.cartao-rota {
+  display: grid;
+  gap: var(--espaco-0);
+  min-height: var(--alvo);
+  padding: var(--espaco-2) var(--espaco-3);
+  background: var(--painel-claro);
+  border: 1px solid var(--linha);
+  border-left: var(--borda-marca) dashed var(--esperar);
+  border-radius: var(--raio-rota);
+  box-shadow: 0 0.5rem 1rem var(--sombra-roteiro);
+  font-family: var(--fonte-texto);
+  text-align: left;
+  color: var(--tinta);
+  cursor: pointer;
+  transition: transform 140ms ease;
+}
+
+.cartao-rota:hover { transform: translateX(0.375rem) rotate(-0.4deg); }
+.cartao-rota:active { transform: translateX(0.125rem); }
+
+.rota-nome {
+  font-family: var(--fonte-titulo);
+  font-size: var(--texto-maior);
+  font-weight: var(--peso-forte);
+  color: var(--placa-escura);
+}
+
+.rota-detalhe { color: var(--tinta-suave); }
+
+.rota-marco {
+  font-family: var(--fonte-roteiro);
+  font-size: var(--texto-miudo);
+  letter-spacing: var(--letra-codigo);
+  color: var(--tinta-suave);
+}
+
+.cartao-rota-destaque {
+  background: var(--placa-verde);
+  border-color: var(--placa-escura);
+  border-left-color: var(--faixa-amarela);
+  color: var(--painel-claro);
+}
+
+.cartao-rota-destaque .rota-nome { color: var(--painel-claro); }
+
+.cartao-rota-destaque .rota-detalhe,
+.cartao-rota-destaque .rota-marco { color: var(--asfalto-claro); }
+
+.trechos-atalho {
+  margin: var(--espaco-1) 0 0;
+  font-family: var(--fonte-roteiro);
+  font-size: var(--texto-menor);
+  color: var(--tinta-suave);
+}
+

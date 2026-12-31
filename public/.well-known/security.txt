@@ -1,0 +1,5 @@
+Contact: https://github.com/ManoelVictorD/estrada-do-reveillon/security/adjanelaies/new
+Expires: 2027-12-21T23:59:59-03:00
+Preferred-Languages: pt-BR, en
+Canonical: https://manoelvictord.github.io/estrada-do-reveillon/.well-known/security.txt
+Policy: https://github.com/ManoelVictorD/estrada-do-reveillon/blob/main/SECURITY.md
