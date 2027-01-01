@@ -190,11 +190,11 @@ export function montarApp(raiz: HTMLElement): void {
       fase = "fim";
       const p = placar(partida);
       if (partida.nivel !== "treino") {
+        // Minimização: só o percentual final entra no histórico
+        // persistido. O placar detalhado fica na tela de encerramento.
         salvarRegistro({
           data: new Date().toISOString(),
           nivel: partida.nivel,
-          acertos: p.acertos,
-          total: p.total,
           percentual: p.percentual,
         });
       }
@@ -579,7 +579,7 @@ export function montarApp(raiz: HTMLElement): void {
           el(
             "li",
             "",
-            `${data} · sessão ${registro.nivel}: ${registro.acertos} de ${registro.total} (${registro.percentual}%)`,
+            `${data} · sessão ${registro.nivel}: ${registro.percentual}% de decisões certas`,
           ),
         );
       }

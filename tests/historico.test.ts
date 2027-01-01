@@ -11,8 +11,6 @@ import {
 const valido: Registro = {
   data: "2026-12-21T12:00:00.000Z",
   nivel: "completo",
-  acertos: 9,
-  total: 12,
   percentual: 75,
 };
 
@@ -21,10 +19,10 @@ describe("histórico local", () => {
     expect(validarRegistro(valido)).toEqual(valido);
     expect(validarRegistro(null)).toBeNull();
     expect(validarRegistro("texto")).toBeNull();
-    expect(validarRegistro({ ...valido, acertos: 99 })).toBeNull();
     expect(validarRegistro({ ...valido, percentual: 101 })).toBeNull();
+    expect(validarRegistro({ ...valido, percentual: -1 })).toBeNull();
+    expect(validarRegistro({ ...valido, percentual: 75.5 })).toBeNull();
     expect(validarRegistro({ ...valido, data: "ontem" })).toBeNull();
-    expect(validarRegistro({ ...valido, total: 0 })).toBeNull();
     expect(validarRegistro({ ...valido, nivel: 3 })).toBeNull();
   });
 
@@ -43,8 +41,42 @@ describe("histórico local", () => {
       registros = adicionarRegistro(registros, valido);
     }
     expect(registros).toHaveLength(LIMITE_REGISTROS);
-    expect(adicionarRegistro(registros, { ...valido, acertos: -1 })).toHaveLength(
+    expect(adicionarRegistro(registros, { ...valido, percentual: -1 })).toHaveLength(
       LIMITE_REGISTROS,
     );
+  });
+});
+
+describe("minimização do histórico persistido", () => {
+  it("serializa só data, nível e percentual, sem placar detalhado", () => {
+    const comExtra = {
+      ...valido,
+      detalheCenaACena: "campo que nao pode ser gravado",
+    } as Registro;
+    const gravado = serializarHistorico([comExtra]);
+    expect(JSON.parse(gravado)).toEqual([valido]);
+    expect(gravado).not.toContain("detalheCenaACena");
+    expect(Object.keys(JSON.parse(gravado)[0]).sort()).toEqual([
+      "data",
+      "nivel",
+      "percentual",
+    ]);
+  });
+
+  it("registro antigo com campos extras é lido minimizado e regravado limpo", () => {
+    const antigo = JSON.stringify([
+      {
+        data: "2026-12-21T12:00:00.000Z",
+        nivel: "curto",
+        contagemDetalhada: 4,
+        cenas: 6,
+        percentual: 67,
+      },
+    ]);
+    const lido = lerHistorico(antigo);
+    expect(lido.registros).toEqual([
+      { data: "2026-12-21T12:00:00.000Z", nivel: "curto", percentual: 67 },
+    ]);
+    expect(serializarHistorico(lido.registros)).not.toContain("contagemDetalhada");
   });
 });

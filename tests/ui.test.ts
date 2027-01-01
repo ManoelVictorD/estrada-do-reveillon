@@ -182,6 +182,9 @@ describe("interface, caminhos restantes", () => {
     const raiz = montar();
     clicarPorTexto(raiz, "Meu histórico");
     expect(raiz.textContent).toContain("sessão curto");
+    // Registro antigo é exibido minimizado: percentual, sem contagem.
+    expect(raiz.textContent).toContain("67% de decisões certas");
+    expect(raiz.textContent).not.toContain("4 de 6");
     clicarPorTexto(raiz, "Apagar o histórico");
     expect(raiz.textContent).toContain("Nenhuma sessão registrada");
   });

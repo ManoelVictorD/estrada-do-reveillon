@@ -35,10 +35,16 @@ export default {
       para: "if (false) return false;",
     },
     {
-      nome: "histórico aceita acerto maior que total",
+      nome: "histórico aceita percentual fora da faixa",
       arquivo: "src/core/historico.ts",
-      de: "if (total <= 0 || total > 100 || acertos < 0 || acertos > total) return null;",
-      para: "if (total <= 0) return null;",
+      de: "if (percentual < 0 || percentual > 100) return null;",
+      para: "if (false) return null;",
+    },
+    {
+      nome: "histórico grava campo extra sem minimizar",
+      arquivo: "src/core/historico.ts",
+      de: ".map((r) => ({ data: r.data, nivel: r.nivel, percentual: r.percentual }));",
+      para: ".map((r) => ({ ...r }));",
     },
     {
       nome: "conferência não pontua",
